@@ -4,6 +4,17 @@ Eunoia is a student well-being platform that helps universities notice burnout e
 
 > **Eunoia is not a medical or crisis service.** The risk score is a screening aid, not a diagnosis, and the chat assistant does not replace a counsellor. Crisis helplines are shown inside the chat.
 
+**At a glance:** full-stack platform (FastAPI, React, PostgreSQL, Celery, Redis, Docker Compose) built by a team of 3, with 23 REST endpoints, 7 database tables and role-based flows for students, mentors and admins.
+
+## Results
+
+| What | Result |
+|---|---|
+| Burnout classifier (XGBoost, 2,000 synthetic records) | 94.9% accuracy (58.1% baseline), 0.991 ROC-AUC |
+| Load test (auth, prediction and database writes; 1 worker, 2 vCPUs) | about 115 requests/s, p95 under 120 ms, no failures |
+
+The classifier is trained on generated data, so these numbers show the system works end to end and are not validated against real student outcomes (see [Known limitations](#known-limitations)).
+
 ## Features
 
 **Students**
@@ -69,7 +80,7 @@ Eunoia/
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/vaanipawar/eunoia.git
    cd Eunoia
    ```
 
